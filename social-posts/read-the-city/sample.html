@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+@font-face{font-family:Fira;font-weight:600;src:url(fira-600.woff2)}
+:root{--pur:#463790;--pink:#E22977;--cream:#F4F0E8;--border:#F1E9DF}
+*{box-sizing:border-box}body{margin:0;background:#777}
+.slide{position:relative;width:1080px;height:1350px;background:var(--border);overflow:hidden;margin-bottom:20px}
+.frame{position:absolute;left:76px;top:80px;width:928px;height:1196px;outline:6px solid var(--pur);overflow:hidden}
+.frame img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.05)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:30px;top:24px;background:var(--pink);color:#fff;font:400 32px/1 Bebas;padding:8px 12px 4px;letter-spacing:1px}
+.num{position:absolute;right:30px;top:24px;font:400 32px Bebas;color:var(--pur);letter-spacing:5px}
+.logo{position:absolute;right:28px;top:22px;font:400 64px/1 Bebas;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.logo i{color:var(--pink);font-style:normal}
+.txt{position:absolute;left:0;right:30px}
+.h{display:inline;background:var(--cream);color:var(--pink);font:400 104px/1.08 Bebas;padding:8px 18px 0 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ans{display:inline;background:var(--pur);color:#fff;font:400 50px/1.3 Bebas;padding:3px 18px 0 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s{display:inline;background:var(--pink);color:#fff;font:400 40px/1.35 Bebas;padding:3px 18px 0 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chev{position:absolute;right:20px;bottom:18px;width:150px}
+</style></head><body>
+<div id="out"></div>
+<script>
+// slide config: photo, image size, highlights (image px), bubble, text blocks
+const S=[
+ {id:1,ph:'35',w:1506,h:2000,cover:true,
+  marks:[],
+  bubble:{x:1000,y:1330,rx:330,ry:120,text:'OKAY… WHICH WAY NOW?',to:[960,1640]},
+  html:`<div class="txt" style="top:90px"><span class="h" style="font-size:150px">CAN YOU READ<br>THIS CITY?</span></div>
+        <div class="txt" style="top:460px"><span class="s" style="font-size:48px">A walk through streets that talk back.</span></div>`},
+ {id:2,ph:'38',w:1129,h:1500,
+  marks:[{t:'e',cx:965,cy:335,rx:200,ry:150}],
+  bubble:{x:470,y:640,rx:250,ry:95,text:'WHERE AM I?',to:[720,960]},
+  html:`<div class="txt" style="top:760px"><span class="h">WHERE AM I?</span></div>
+        <div class="txt" style="top:900px"><span class="ans">A name, at eye level, on every corner.</span></div>
+        <div class="txt" style="top:1000px;right:200px"><span class="s">The first thing a city should tell you is where you are.</span></div>`},
+ {id:3,ph:'37',w:1506,h:2000,
+  marks:[{t:'e',cx:840,cy:480,rx:120,ry:215},{t:'e',cx:565,cy:228,rx:55,ry:55}],
+  bubble:{x:1180,y:820,rx:300,ry:110,text:'IS IT WALKABLE?',to:[1330,1080]},
+  html:`<div class="txt" style="top:770px"><span class="h">HOW FAR IS IT?</span></div>
+        <div class="txt" style="top:910px"><span class="ans">200 metres. Not kilometres. Not minutes by car.</span></div>
+        <div class="txt" style="top:1080px;right:200px"><span class="s">Distance, measured in footsteps.</span></div>`},
+ {id:4,ph:'36',w:1129,h:1500,
+  marks:[{t:'e',cx:600,cy:640,rx:470,ry:420,rot:-28}],
+  bubble:{x:330,y:120,rx:310,ry:100,text:'WAIT… IS THE DRAIN TELLING ME A STORY?',to:[250,330],small:true},
+  html:`<div class="txt" style="top:840px"><span class="h" style="font-size:92px">WHAT IS THIS<br>PLACE ABOUT?</span></div>
+        <div class="txt" style="top:1060px;right:200px"><span class="ans" style="font-size:44px">Even a manhole cover can tell you where you are.</span></div>`},
+ {id:5,ph:'29',w:1129,h:1500,
+  marks:[{t:'e',cx:650,cy:485,rx:560,ry:100}],
+  bubble:{x:740,y:1235,rx:300,ry:100,text:'OOPS, I WAS ON MY PHONE.',to:[420,1330]},
+  html:`<div class="txt" style="top:500px"><span class="h">I WASN'T<br>LOOKING UP.</span></div>
+        <div class="txt" style="top:750px;right:200px"><span class="ans">Then the signal comes to your feet.</span></div>
+        <div class="txt" style="top:850px;right:200px"><span class="s">Design for how people actually walk.</span></div>`},
+];
+const out=document.getElementById('out');
+const marker=(m)=>{const r=m.rot||0;
+ return `<g transform="rotate(${r} ${m.cx} ${m.cy})" fill="none" stroke="#E22977" stroke-linecap="round">
+  <ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" stroke-width="${S0*11}" stroke-dasharray="${2*Math.PI*Math.max(m.rx,m.ry)*0.93} 9999"/>
+  <ellipse cx="${m.cx+6}" cy="${m.cy-4}" rx="${m.rx*1.04}" ry="${m.ry*0.97}" stroke-width="${S0*5}" opacity=".8" transform="rotate(4 ${m.cx} ${m.cy})" stroke-dasharray="${2*Math.PI*Math.max(m.rx,m.ry)*0.5} 9999" stroke-dashoffset="-40"/></g>`};
+let S0=1;
+S.forEach((s,i)=>{
+ S0=s.w/928*0.9;
+ const b=s.bubble;const k=S0;
+ const [tx,ty]=b.to;
+ const dots=[0.45,0.7,0.88].map((f,j)=>{const x=b.x+(tx-b.x)*f,y=b.y+b.ry*0.6+(ty-b.y-b.ry*0.6)*f;const r=(16-j*4)*k;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#1d1b22" stroke-width="${3*k}"/>`}).join('');
+ const fs=(b.small?40:50)*k;
+ const lines=b.text.length>22?(()=>{const w=b.text.split(' ');const half=Math.ceil(w.length/2);return [w.slice(0,half).join(' '),w.slice(half).join(' ')]})():[b.text];
+ const bub=`<g>${dots}<ellipse cx="${b.x}" cy="${b.y}" rx="${b.rx}" ry="${b.ry*(lines.length>1?1.25:1)}" fill="#fff" stroke="#1d1b22" stroke-width="${4*k}"/>
+  ${lines.map((l,j)=>`<text x="${b.x}" y="${b.y+fs*0.35+(j-(lines.length-1)/2)*fs*1.05}" text-anchor="middle" font-family="Bebas" font-size="${fs}" fill="#1d1b22" letter-spacing="${k}">${l}</text>`).join('')}</g>`;
+ out.insertAdjacentHTML('beforeend',`<div class="slide" id="s${s.id}">
+  <div class="tag">CAN YOU READ THIS CITY?</div>${s.cover?'':`<div class="num">0${s.id} / 05</div>`}
+  <div class="frame"><img class="ph" src="photos/${s.ph}.jpg">
+   <svg viewBox="0 0 ${s.w} ${s.h}" preserveAspectRatio="xMidYMid slice">${s.marks.map(marker).join('')}${bub}</svg>
+   ${s.html}<div class="logo">mod<i>.</i></div></div>
+  ${s.id<5?`<svg class="chev" viewBox="0 0 120 100"><path d="M10 5h28l40 45-40 45H10l40-45z" fill="#E22977"/><path d="M52 5h28l40 45-40 45H52l40-45z" fill="#E22977"/></svg>`:''}
+ </div>`);
+});
+</script></body></html>
