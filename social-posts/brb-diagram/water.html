@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fira;font-weight:400;src:url(../resilient-bengaluru-poster/fira-400.woff2)}
+@font-face{font-family:Fira;font-weight:600;src:url(../resilient-bengaluru-poster/fira-600.woff2)}
+@font-face{font-family:Fira;font-weight:700;src:url(../resilient-bengaluru-poster/fira-700.woff2)}
+html,body{margin:0;background:transparent}
+</style></head><body>
+<svg id="d" xmlns="http://www.w3.org/2000/svg" font-family="Fira"></svg>
+<script>
+const BG=new URLSearchParams(location.search).has('bg');
+const W=BG?1920:1120,H=BG?1080:820;
+const svg=document.getElementById('d');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const ns='http://www.w3.org/2000/svg';
+const mk=(t,a,p=svg)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const line=BG?'#DCE7FF':'#0B1F4D',ink='#0B1F4D',txt=BG?'#fff':ink,sub=BG?'#C9D6F2':'#33415c';
+const defs=mk('defs',{});
+const m=mk('marker',{id:'ah',viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},defs);mk('path',{d:'M0 0L10 5 0 10z',fill:line},m);
+const f=mk('filter',{id:'sh',x:'-30%',y:'-30%',width:'160%',height:'160%'},defs);mk('feDropShadow',{dx:0,dy:6,stdDeviation:7,'flood-color':BG?'#000':ink,'flood-opacity':BG?.4:.18},f);
+const G=mk('g',{transform:BG?'translate(830,150) scale(0.96)':'translate(30,40)'});
+// icons (drawn in a 100x100 box, centred at 0,0)
+const IC={
+ collect:`<path d="M-30 -2 a16 16 0 0 1 6 -30 a22 22 0 0 1 40 6 a14 14 0 0 1 2 26 z" fill="none" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="${ink}" stroke-width="5" stroke-linecap="round"><line x1="-18" y1="12" x2="-24" y2="26"/><line x1="0" y1="12" x2="-6" y2="26"/><line x1="18" y1="12" x2="12" y2="26"/></g>`,
+ direct:`<path d="M-34 -18 L34 22" stroke="${ink}" stroke-width="5" stroke-linecap="round"/><path d="M-34 -6 L34 34 H-34Z" fill="${ink}" opacity=".18"/>
+  <path d="M-20 -24 L10 -6" stroke="${ink}" stroke-width="5" stroke-linecap="round"/><path d="M4 -16 L16 -3 L-1 -2Z" fill="${ink}"/>`,
+ filter:`<path d="M-34 22 q8 -6 17 0 t17 0 t17 0 t17 0" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="${ink}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-14 16 V-22"/><path d="M0 16 C0 -6 10 -18 18 -28"/><path d="M-26 16 C-24 -2 -32 -12 -36 -18"/><path d="M14 16 V-6"/></g>
+  <ellipse cx="-14" cy="-26" rx="5" ry="10" fill="${ink}"/>`,
+ store:`<ellipse cx="0" cy="-22" rx="28" ry="9" fill="none" stroke="${ink}" stroke-width="5"/><path d="M-28 -22 V22 a28 9 0 0 0 56 0 V-22" fill="none" stroke="${ink}" stroke-width="5"/>
+  <path d="M-28 4 a28 9 0 0 0 56 0 V22 a28 9 0 0 1 -56 0Z" fill="${ink}" opacity=".3"/>`,
+ reuse:`<path d="M0 30 V-4" stroke="${ink}" stroke-width="5" stroke-linecap="round"/><path d="M0 4 C-24 2 -28 -18 -30 -26 C-10 -26 -2 -14 0 4" fill="${ink}" opacity=".85"/>
+  <path d="M0 -4 C20 -6 26 -22 28 -32 C10 -32 2 -20 0 -4" fill="${ink}" opacity=".85"/>
+  <g fill="${ink}"><path d="M-30 14 q-5 8 0 10 q5 -2 0 -10z"/><path d="M30 6 q-5 8 0 10 q5 -2 0 -10z"/></g>`,
+};
+const mi=mk('marker',{id:'ahi',viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:4,markerHeight:4,orient:'auto'},defs);mk('path',{d:'M0 0L10 5 0 10z',fill:ink},mi);
+const S=[
+ ['collect','COLLECT','#50E7FD','Rain falls on the green roof and the park\'s sloping landscape.'],
+ ['direct','DIRECT','#3A67FC','The 3-degree gradient uses gravity to channel runoff downhill.'],
+ ['filter','FILTER','#58FD78','Water passes through constructed wetlands, where vegetation and natural processes help filter it.'],
+ ['store','STORE','#3A67FC','Three underground tanks and the retention pond hold water for later use and during heavy rainfall.'],
+ ['reuse','REUSE','#FAEA2E','Stored water irrigates the landscape, reducing the need for additional water supply.'],
+];
+function wrap(s,max){const w=s.split(' '),o=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>max){o.push(c.trim());c=x}else c+=' '+x});o.push(c.trim());return o}
+const dx=212,dy=62,R=66,T0=170;
+// ground slope line under the circles
+
+S.forEach(([k,t,c,d],i)=>{const cx=R+i*dx,cy=T0+i*dy;
+ if(i<4)mk('line',{x1:cx+R+10,y1:cy+dy*0.3,x2:cx+dx-R-14,y2:cy+dy*0.7,stroke:line,'stroke-width':4,'marker-end':'url(#ah)','stroke-linecap':'round'},G);
+ const g=mk('g',{filter:'url(#sh)'},G);
+ mk('circle',{cx,cy,r:R,fill:c},g);
+ if(k=='store')mk('circle',{cx,cy,r:R+9,fill:'none',stroke:'#50E7FD','stroke-width':5},g);
+ const ig=mk('g',{transform:`translate(${cx},${cy})`},G);ig.innerHTML=IC[k];
+ if(c=='#3A67FC')ig.querySelectorAll('*').forEach(e=>{['stroke','fill'].forEach(a=>{if(e.getAttribute(a)==ink)e.setAttribute(a,'#fff')})});
+ // number badge
+ mk('circle',{cx:cx-R*0.72,cy:cy-R*0.72,r:19,fill:BG?'#fff':ink},G);
+ const n=mk('text',{x:cx-R*0.72,y:cy-R*0.72+8,'text-anchor':'middle','font-size':22,'font-weight':700,fill:BG?ink:'#fff'},G);n.textContent=i+1;
+ const tt=mk('text',{x:cx,y:cy+R+44,'text-anchor':'middle','font-size':32,'font-weight':700,fill:txt,'letter-spacing':2},G);tt.textContent=t;
+ wrap(d,22).forEach((l,j)=>{const e=mk('text',{x:cx,y:cy+R+80+j*27,'text-anchor':'middle','font-size':21,'font-weight':400,fill:sub},G);e.textContent=l});
+});
+// reuse loop back to collect (over the top)
+const x0=R,y0=top-R-16,x4=R+4*dx,y4=T0+4*dy-R-16;
+mk('path',{d:`M${x4} ${y4} V60 Q${x4} 30 ${x4-30} 30 H${x0+30} Q${x0} 30 ${x0} 60 V${y0-4}`,fill:'none',stroke:line,'stroke-width':4,'stroke-dasharray':'2 12','stroke-linecap':'round','marker-end':'url(#ah)'},G);
+mk('rect',{x:(x0+x4)/2-175,y:12,width:350,height:38,rx:19,fill:BG?'#0B1F4D':'#fff',stroke:line,'stroke-width':2},G);
+const lt=mk('text',{x:(x0+x4)/2,y:39,'text-anchor':'middle','font-size':22,'font-weight':600,fill:txt,'font-style':'italic'},G);lt.textContent='Water returns to the landscape';
+</script></body></html>
