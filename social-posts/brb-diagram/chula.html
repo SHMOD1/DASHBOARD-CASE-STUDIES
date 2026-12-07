@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fira;font-weight:400;src:url(../resilient-bengaluru-poster/fira-400.woff2)}
+@font-face{font-family:Fira;font-weight:600;src:url(../resilient-bengaluru-poster/fira-600.woff2)}
+@font-face{font-family:Fira;font-weight:700;src:url(../resilient-bengaluru-poster/fira-700.woff2)}
+html,body{margin:0;background:transparent}
+</style></head><body>
+<svg id="d" xmlns="http://www.w3.org/2000/svg" font-family="Fira"></svg>
+<script>
+const P=new URLSearchParams(location.search),BG=P.has('bg');
+const W=BG?1920:1100,H=BG?1080:1000;
+const svg=document.getElementById('d');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const ns='http://www.w3.org/2000/svg';
+const mk=(t,a,p=svg)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const line=BG?'#DCE7FF':'#0B1F4D', ink='#0B1F4D';
+const defs=mk('defs',{});
+const m=mk('marker',{id:'ah',viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},defs);mk('path',{d:'M0 0L10 5 0 10z',fill:line},m);
+const f=mk('filter',{id:'sh',x:'-10%',y:'-20%',width:'120%',height:'150%'},defs);mk('feDropShadow',{dx:0,dy:6,stdDeviation:7,'flood-color':BG?'#000':'#0B1F4D','flood-opacity':BG?.35:.16},f);
+const G=mk('g',{transform:BG?'translate(860,95) scale(0.92)':'translate(20,20)'});
+// wrap text helper
+function wrap(s,max){const w=s.split(' ');const out=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>max){out.push(cur.trim());cur=x}else cur+=' '+x});out.push(cur.trim());return out}
+function card(x,y,w,h,fill,tc,title,role,desc){
+ const g=mk('g',{filter:'url(#sh)'},G);
+ mk('rect',{x,y,width:w,height:h,rx:22,fill},g);
+ mk('rect',{x,y,width:w,height:10,rx:5,fill:'rgba(255,255,255,.0)'},g);
+ const t=mk('text',{x:x+w/2,y:y+52,'text-anchor':'middle','font-size':34,'font-weight':700,fill:tc,'letter-spacing':1},g);t.textContent=title;
+ const r=mk('text',{x:x+w/2,y:y+88,'text-anchor':'middle','font-size':21,'font-weight':600,fill:tc,opacity:.85,'letter-spacing':2},g);r.textContent=role.toUpperCase();
+ if(desc)wrap(desc,58).forEach((l,i)=>{const d=mk('text',{x:x+w/2,y:y+134+i*32,'text-anchor':'middle','font-size':25,'font-weight':400,fill:tc},g);d.textContent=l});
+}
+function arrow(x,y1,y2){mk('line',{x1:x,y1,x2:x,y2,stroke:line,'stroke-width':4,'marker-end':'url(#ah)','stroke-linecap':'round'},G)}
+const CW=1060;
+card(0,0,CW,215,'#3A67FC','#fff','CHULALONGKORN UNIVERSITY','Client · Project owner','Commissioned the park as part of its centenary and made the university-owned site available for public use.');
+arrow(CW/2,225,285);
+card(0,295,CW,215,'#FAEA2E',ink,'LANDPROCESS','Landscape architecture · Master planning',"Led the landscape design and integrated the park's public-space and water-management systems.");
+// branch
+mk('path',{d:`M${CW/2} 520 V560 M${CW*0.25} 560 H${CW*0.75} M${CW*0.25} 560 V590 M${CW*0.75} 560 V590`,stroke:line,'stroke-width':4,fill:'none','stroke-linecap':'round'},G);
+mk('path',{d:`M${CW*0.25} 590 l0 0`,stroke:line,'marker-end':'url(#ah)'},G);
+arrow(CW*0.25,575,598);arrow(CW*0.75,575,598);
+const sw=(CW-40)/2,sh=120;
+[[0,610,'N7A ARCHITECTS','Architectural design','#58FD78'],[sw+40,610,'ENGINEERING CONSULTANTS','Civil, structural & MEP engineering','#58FD78'],
+ [0,750,'SYNTEC CONSTRUCTION','Main contractor','#50E7FD'],[sw+40,750,'SPECIALIST CONTRACTORS','Landscape & softscape delivery','#50E7FD']]
+ .forEach(([x,y,t,r,c])=>card(x,y,sw,sh,c,ink,t,r));
+// legend
+const ly=905;[['#3A67FC','Client'],['#FAEA2E','Lead designer'],['#58FD78','Design team'],['#50E7FD','Delivery']].forEach(([c,l],i)=>{
+ mk('circle',{cx:14+i*240,cy:ly,r:12,fill:c},G);const t=mk('text',{x:36+i*240,y:ly+8,'font-size':22,'font-weight':600,fill:BG?'#DCE7FF':ink},G);t.textContent=l});
+</script></body></html>
