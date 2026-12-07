@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fira;font-weight:600;src:url(../resilient-bengaluru-poster/fira-600.woff2)}
+@font-face{font-family:Fira;font-weight:700;src:url(../resilient-bengaluru-poster/fira-700.woff2)}
+html,body{margin:0;background:transparent}
+</style></head><body>
+<svg id="d" xmlns="http://www.w3.org/2000/svg" width="1600" height="1150" viewBox="0 0 1600 1150" font-family="Fira">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#0B1F4D"/></marker>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0B1F4D" flood-opacity=".18"/></filter>
+</defs>
+<g id="lines" stroke="#0B1F4D" stroke-width="3.5" fill="none" stroke-linecap="round"></g>
+<g id="nodes"></g>
+<g id="labels"></g>
+</svg>
+<script>
+const N={
+ mun:{x:560,y:130,rx:150,ry:62,f:'#3A67FC',t:'#fff',l:['Municipality']},
+ gov:{x:1340,y:130,rx:130,ry:62,f:'#3A67FC',t:'#fff',l:['Government']},
+ min:{x:1360,y:450,r:135,f:'#3A67FC',t:'#fff',l:['Ministry of','Social Development','& Human Security'],fs:24},
+ uni:{x:190,y:285,rx:130,ry:52,f:'#58FD78',t:'#0B1F4D',l:['University']},
+ ngo:{x:190,y:430,rx:130,ry:52,f:'#58FD78',t:'#0B1F4D',l:['NGOs']},
+ oth:{x:190,y:575,rx:130,ry:52,f:'#58FD78',t:'#0B1F4D',l:['Other actors']},
+ cdc:{x:560,y:430,r:130,f:'#FAEA2E',t:'#0B1F4D',l:['City','Development','Committee'],fs:30},
+ codi:{x:1000,y:430,r:82,f:'#0B1F4D',t:'#FAEA2E',l:['CODI'],fs:40,ring:'#50E7FD'},
+ cn:{x:560,y:760,r:140,f:'#50E7FD',t:'#0B1F4D',l:['Community','Network'],fs:34},
+ c1:{x:170,y:760,rx:120,ry:46},c2:{x:240,y:880},c3:{x:370,y:990},c4:{x:620,y:1040},c5:{x:860,y:990},c6:{x:960,y:860},
+};
+['c1','c2','c3','c4','c5','c6'].forEach(k=>Object.assign(N[k],{rx:N[k].rx||120,ry:N[k].ry||46,f:'#fff',s:'#50E7FD',t:'#0B1F4D',l:['Communities'],fs:24}));
+const E=[ // [a,b,style,label,lx,ly]
+ ['mun','uni'],['mun','cdc'],['uni','cdc'],['ngo','cdc'],['oth','cdc'],['uni','ngo'],['ngo','oth'],['cdc','cn'],
+ ['oth','c1','arrow'],['oth','cn','arrow'],
+ ['c1','cn'],['c2','cn'],['c3','cn'],['c4','cn'],['c5','cn'],['c6','cn'],
+ ['gov','min'],['codi','min'],['gov','codi','arrow'],
+ ['mun','codi','dash2','Coordination'],['cdc','codi','dash2','Support'],['cn','codi','dash2','Support links'],
+ ['codi','c6','arrow','Development budget','& housing loans'],
+];
+const ns='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const mk=(t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+function edgePt(n,tx,ty){const dx=tx-n.x,dy=ty-n.y;const rx=n.r||n.rx,ry=n.r||n.ry;const t=1/Math.sqrt((dx*dx)/(rx*rx)+(dy*dy)/(ry*ry));return [n.x+dx*t,n.y+dy*t]}
+E.forEach(([a,b,st,lab,lab2])=>{const A=N[a],B=N[b];const [x1,y1]=edgePt(A,B.x,B.y),[x2,y2]=edgePt(B,A.x,A.y);
+ const g=$('lines');const pad=st?10:0;const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+ const attrs={x1:x1+ux*(st=='dash2'?pad:0),y1:y1+uy*(st=='dash2'?pad:0),x2:x2-ux*pad,y2:y2-uy*pad};
+ if(st=='dash2'){Object.assign(attrs,{'stroke-dasharray':'2 12','stroke-width':5,'marker-start':'url(#ah)','marker-end':'url(#ah)'})}
+ if(st=='arrow'){attrs['marker-end']='url(#ah)'}
+ if(!st)attrs.opacity=.55;
+ mk('line',attrs,g);
+ if(lab){const mx=(x1+x2)/2,my=(y1+y2)/2;const lines=[lab,lab2].filter(Boolean);const w=Math.max(...lines.map(s=>s.length))*13+36,h=lines.length*30+14;
+  const gg=mk('g',{},$('labels'));mk('rect',{x:mx-w/2,y:my-h/2,width:w,height:h,rx:h/2,fill:'#fff',stroke:'#0B1F4D','stroke-width':2.5},gg);
+  lines.forEach((s,i)=>{const t=mk('text',{x:mx,y:my-h/2+33+i*30,'text-anchor':'middle','font-size':23,'font-weight':600,fill:'#0B1F4D'},gg);t.textContent=s})}
+});
+Object.values(N).forEach(n=>{const g=mk('g',{filter:'url(#sh)'},$('nodes'));
+ if(n.ring)mk('circle',{cx:n.x,cy:n.y,r:n.r+14,fill:'none',stroke:n.ring,'stroke-width':8},g);
+ if(n.r)mk('circle',{cx:n.x,cy:n.y,r:n.r,fill:n.f,stroke:n.s||'none','stroke-width':n.s?5:0},g);
+ else mk('ellipse',{cx:n.x,cy:n.y,rx:n.rx,ry:n.ry,fill:n.f,stroke:n.s||'none','stroke-width':n.s?5:0},g);
+ const fs=n.fs||30;n.l.forEach((s,i)=>{const t=mk('text',{x:n.x,y:n.y+fs*0.36+(i-(n.l.length-1)/2)*fs*1.12,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:n.t},g);t.textContent=s});
+});
+</script></body></html>
