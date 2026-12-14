@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+@font-face{font-family:Fira;font-weight:400;src:url(fira-400.woff2)}
+@font-face{font-family:Fira;font-weight:600;src:url(fira-600.woff2)}
+:root{--pur:#463790;--pink:#E22977;--cream:#F4F0E8;--border:#F1E9DF;--ink:#2a2340}
+*{box-sizing:border-box}body{margin:0;background:#777}
+.slide{position:relative;width:1080px;height:1350px;background:var(--border);overflow:hidden;margin-bottom:20px}
+.frame{position:absolute;left:76px;top:80px;width:928px;height:1196px;outline:6px solid var(--pur);overflow:hidden;background:var(--cream)}
+.frame svg.ph{position:absolute}
+.tag{position:absolute;left:30px;top:24px;background:var(--pink);color:#fff;font:400 32px/1 Bebas;padding:8px 12px 4px;letter-spacing:1px}
+.num{position:absolute;right:30px;top:24px;font:400 32px Bebas;color:var(--pur);letter-spacing:5px}
+.logo{position:absolute;right:28px;top:22px;font:400 64px/1 Bebas;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.45);z-index:5}
+.logo i{color:var(--pink);font-style:normal}
+.logo.dark{color:var(--pur);text-shadow:none}
+.blk{position:absolute;left:0}
+.h{display:inline;background:var(--cream);color:var(--pink);font:400 140px/1.06 Bebas;padding:8px 18px 0 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lbl{font:400 40px/1 Bebas;color:var(--pur);letter-spacing:3px;margin:0 0 14px}
+.pp{margin:0;font:400 28px/1.55 Fira;color:var(--ink)}
+.p{display:inline;background:var(--cream);color:var(--ink);font:400 27px/1.55 Fira;padding:5px 16px 5px 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s{display:inline;background:var(--pink);color:#fff;font:600 27px/1.55 Fira;padding:5px 16px 5px 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.q{display:inline;background:var(--pur);color:#fff;font:italic 600 27px/1.55 Fira;padding:5px 16px 5px 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.q b{color:#FFD43B;font-style:normal}
+.cap{position:absolute;font:400 30px/1 Bebas;letter-spacing:3px;color:#fff;background:var(--pur);padding:7px 12px 3px}
+.chev{position:absolute;right:20px;bottom:18px;width:150px}
+.pill{position:absolute;background:#fff;border:3px solid var(--pur);border-radius:40px;font:400 38px/1 Bebas;color:var(--pur);letter-spacing:2px;padding:14px 26px 8px;box-shadow:0 6px 0 var(--pur)}
+.pill i{color:var(--pink);font-style:normal}
+</style></head><body><div id="out"></div>
+<script>
+const Q=t=>`<span class="q"><b>?</b>&nbsp; ${t}</span>`;
+const S=[
+ {type:'photo',ph:'51',w:1506,h:2000,cover:1,
+  html:`<div class="blk" style="top:760px;right:200px"><span class="h">READING<br>THE CITY</span></div>
+   <div class="blk" style="top:1080px;right:150px"><span class="s" style="font-size:31px">From the skyline to the kerb: how a city tells people where they are.</span></div>`},
+ {type:'land',ph:'49',w:2000,h:1500,bh:696,
+  labels:[['TRAIN',520,215,330,90],['STATION',1180,360,1080,110],['SKYWALK',1260,610,1560,450],['STAIRS',1215,880,1420,760],['FOOTPATH',1470,1130,1720,1010],['ROAD',760,1180,430,1020]],
+  html:`<div class="lbl">The city in layers</div><p class="pp">At its busiest junctions, Bangkok separates movement by height. Trains run above, traffic below, and a network of skywalks threads between them.</p>
+   <div style="margin-top:22px"><span class="s">Each layer speaks its own language: platforms, stairs, paving and paint.</span></div>`},
+ {type:'land',ph:'53',w:2000,h:1125,bh:720,
+  labels:[['YOU ARE HERE',1210,400,1540,230],['THE SKYWALK SPINE',800,440,520,170],['STATION',1005,150,780,70]],
+  html:`<div class="lbl">The district as a network</div><p class="pp">On this map, the skywalk is drawn as a single spine linking stations, malls, hotels and shrines. It shows connections, not just buildings.</p>
+   <div style="margin-top:26px">${Q('What would a map of Bengaluru look like if it were drawn for people on foot?')}</div>`},
+ {type:'land',ph:'54',w:2000,h:1125,bh:720,
+  rects:[[690,440,150,85],[990,410,125,80]],
+  bubbles:[{x:560,y:190,w:440,text:'TWO MINUTES. I CAN WALK THAT.',to:[720,420]}],
+  html:`<div class="lbl">The route, in minutes</div><p class="pp">Signs along the walkway give destinations in minutes, not metres. Walking is presented as the quickest way to arrive.</p>
+   <div style="margin-top:26px">${Q('Do we measure our city in minutes walked, or minutes stuck?')}</div>`},
+ {type:'split',a:'60',b:'48',bh:640,posA:'50% 10%',posB:'50% 45%',capA:'THE THRESHOLD',capB:'THE PAUSE',
+  html:`<div class="lbl">Thresholds and pauses</div><p class="pp">Private buildings open their corridors to the network. Where routes meet, the walkway widens into a shaded square. A connection becomes a place to stay.</p>
+   <div style="margin-top:22px"><span class="s">Wayfinding is a shared agreement between the city and those who build along it.</span></div>`},
+ {type:'photo',ph:'59',w:1506,h:2000,
+  labels:[['SKYWALK',700,690,470,520],['STAIRS',1440,960,1180,1150]],
+  marks:[{cx:1345,cy:825,rx:55,ry:70}],
+  bubbles:[{x:1130,y:400,w:440,text:'THE STAIRS TAKE LONGER THAN THE SIGNAL.',to:[1250,560]}],
+  html:`<div class="blk" style="top:830px;right:240px"><span class="p">Below the skywalk, people still wait at the signal. Not everyone climbs stairs, and not every destination is connected above.</span></div>
+   <div class="blk" style="top:1030px;right:220px">${Q('Who is the network above built for, and who stays on the street below?')}</div>`},
+ {type:'photo',ph:'35',w:1506,h:2000,
+  marks:[{cx:1280,cy:1600,rx:190,ry:150}],
+  bubbles:[{x:520,y:1240,w:480,text:'I WAIT FOR THE PAINT, BUT I STILL WATCH THE BIKES.',to:[880,1560]},{x:1220,y:1140,w:460,text:"EVERYONE CUTS ACROSS HERE. IT'S QUICKER.",to:[1240,1440]}],
+  html:`<div class="blk" style="top:40px;right:230px"><span class="p">Painted crossings mark space for pedestrians. But a marking is an agreement, and it holds only when drivers, riders and walkers all read it the same way.</span></div>`},
+ {type:'photo',ph:'37',w:1506,h:2000,
+  rects:[[760,330,130,300]],
+  bubbles:[{x:1190,y:520,w:480,text:"THE SHRINE IS JUST 200 METRES. I'LL WALK.",to:[1390,760]}],
+  html:`<div class="blk" style="top:640px;right:330px"><span class="p">In older neighbourhoods, signs speak in metres and landmarks, in two languages, with a map of everything within walking reach.</span></div>
+   <div class="blk" style="top:880px;right:330px"><span class="s">When information is scaled to the walker, walking becomes the obvious choice.</span></div>`},
+ {type:'grid',cells:[['27','50% 75%','GUIDE'],['58','50% 82%','QUEUE'],['29','50% 30%','WARN'],['36','50% 45%','BELONG']],bh:860,
+  html:`<div class="lbl">The ground and the detail</div><p class="pp" style="font-size:26px">Much of the city's information sits underfoot: a strip that guides people with low vision, arrows that show where to stand, a light at the kerb for people looking at their phones, a drain cover that tells the neighbourhood's story.</p>`},
+ {type:'split',a:'55',b:'56',bh:700,posA:'50% 60%',posB:'50% 55%',capA:'THE NEW PATH',capB:'THE LANE BELOW',
+  html:`<div class="lbl">After dark</div><p class="pp">New paths are lit and planted, carved through leftover land. From the railing, you look down into lanes, washing lines and homes that the path passes over.</p>
+   <div style="margin-top:22px">${Q('When a city writes a new route, whose street does it pass through?')}</div>`},
+ {type:'text',
+  html:`<div style="position:absolute;left:0;top:120px"><span class="h" style="background:var(--pink);color:var(--cream)">BACK IN<br>BENGALURU</span></div>
+   <div class="pill" style="left:60px;top:470px;transform:rotate(-3deg)"><i>←</i> LEFT AFTER THE DARSHINI</div>
+   <div class="pill" style="left:330px;top:590px;transform:rotate(2deg)">OPPOSITE THE BIG TREE <i>↑</i></div>
+   <div class="pill" style="left:110px;top:710px;transform:rotate(-1deg)">NEAR THE TEMPLE BUS STOP <i>→</i></div>
+   <div style="position:absolute;left:44px;right:44px;top:860px"><p class="pp">Bengaluru is read differently. We find our way by landmarks and memory. The city is legible, but mostly to those who already know it.</p>
+   <div style="margin-top:24px">${Q('What would it take for Bengaluru to be readable by someone arriving for the first time?')}</div></div>`},
+ {type:'photo',ph:'50',w:1506,h:2000,last:1,
+  html:`<div class="blk" style="top:60px;right:160px"><span class="p" style="font-size:30px">A city that can be read is a city that can be shared: by visitors, by children, by people who cannot see, by people walking home at night.</span></div>
+   <div class="blk" style="top:330px;right:200px"><span class="s" style="font-size:32px">Reading a city reveals who it was designed to speak to.</span></div>
+   <div class="blk" style="top:1010px;right:150px">${Q("If Bengaluru's streets could talk to people on foot, what should they say first? Tell us 👇")}</div>`},
+];
+const N=S.length,out=document.getElementById('out');
+const chev=`<svg class="chev" viewBox="0 0 120 100"><path d="M10 5h28l40 45-40 45H10l40-45z" fill="#E22977"/><path d="M52 5h28l40 45-40 45H52l40-45z" fill="#E22977"/></svg>`;
+function wrap(s,max){const w=s.split(' '),o=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>max){o.push(c.trim());c=x}else c+=' '+x});o.push(c.trim());return o}
+function overlay(s,k){let g='';
+ (s.marks||[]).forEach(m=>{g+=`<ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" fill="none" stroke="#fff" stroke-width="${15*k}" opacity=".85"/><ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" fill="none" stroke="#E22977" stroke-width="${9*k}"/>`});
+ (s.rects||[]).forEach(([x,y,w,h])=>{g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${18*k}" fill="none" stroke="#fff" stroke-width="${15*k}" opacity=".85"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${18*k}" fill="none" stroke="#E22977" stroke-width="${9*k}"/>`});
+ (s.labels||[]).forEach(([t,px,py,lx,ly])=>{const fs=30*k,w=(t.length*0.52+1.4)*fs,h=fs*1.45;
+  g+=`<line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="#fff" stroke-width="${7*k}"/><line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="#E22977" stroke-width="${3.5*k}"/><circle cx="${px}" cy="${py}" r="${9*k}" fill="#E22977" stroke="#fff" stroke-width="${3*k}"/>
+   <rect x="${lx-w/2}" y="${ly-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fff" stroke="#463790" stroke-width="${3*k}"/><text x="${lx}" y="${ly+fs*0.36}" text-anchor="middle" font-family="Bebas" font-size="${fs}" fill="#463790" letter-spacing="${2*k}">${t}</text>`});
+ (s.bubbles||[]).forEach(b=>{const fs=36*k,lines=wrap(b.text,Math.round(b.w/(fs*0.48))),lh=fs*1.1,h=lines.length*lh+fs,x0=b.x-b.w/2,y0=b.y-h/2,[tx,ty]=b.to;
+  const bx=Math.max(x0+30*k,Math.min(x0+b.w-30*k,tx)),by=ty>b.y?y0+h:y0;
+  g+=`<path d="M${bx-18*k} ${by} L${tx} ${ty} L${bx+18*k} ${by}Z" fill="#fff" stroke="#2a2340" stroke-width="${3*k}"/><rect x="${x0}" y="${y0}" width="${b.w}" height="${h}" rx="${22*k}" fill="#fff" stroke="#2a2340" stroke-width="${3*k}"/><path d="M${bx-15*k} ${by} L${bx+15*k} ${by}" stroke="#fff" stroke-width="${6*k}"/>`;
+  lines.forEach((l,j)=>{g+=`<text x="${b.x}" y="${y0+fs*0.95+j*lh}" text-anchor="middle" font-family="Bebas" font-size="${fs}" fill="#2a2340">${l}</text>`})});
+ return g}
+const img=(ph,x,y,w,h,pos,cap)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden"><img src="photos/${ph}.jpg" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">${cap?`<span class="cap" style="left:14px;bottom:14px">${cap}</span>`:''}</div>`;
+S.forEach((s,i)=>{let body='',dark=0;
+ if(s.type=='photo'){const sc=Math.max(928/s.w,1196/s.h),k=1/sc;
+  body=`<svg class="ph" style="left:0;top:0" width="928" height="1196" viewBox="0 0 ${s.w} ${s.h}" preserveAspectRatio="xMidYMid slice"><image href="photos/${s.ph}.jpg" width="${s.w}" height="${s.h}"/>${overlay(s,k)}</svg>${s.html}`}
+ else if(s.type=='land'){const sc=Math.max(928/s.w,s.bh/s.h),k=1/sc;
+  body=`<svg class="ph" style="left:0;top:0" width="928" height="${s.bh}" viewBox="0 0 ${s.w} ${s.h}" preserveAspectRatio="xMidYMid slice"><image href="photos/${s.ph}.jpg" width="${s.w}" height="${s.h}"/>${overlay(s,k)}</svg>
+   <div style="position:absolute;left:0;right:0;top:${s.bh}px;height:6px;background:#463790"></div><div style="position:absolute;left:44px;right:44px;top:${s.bh+46}px">${s.html}</div>`;dark=0}
+ else if(s.type=='split'){body=img(s.a,0,0,461,s.bh,s.posA,s.capA)+img(s.b,467,0,461,s.bh,s.posB,s.capB)+`<div style="position:absolute;left:461px;top:0;width:6px;height:${s.bh}px;background:#463790"></div><div style="position:absolute;left:0;right:0;top:${s.bh}px;height:6px;background:#463790"></div><div style="position:absolute;left:44px;right:44px;top:${s.bh+46}px">${s.html}</div>`}
+ else if(s.type=='grid'){const h=(s.bh-6)/2;s.cells.forEach(([ph,pos,cap],j)=>{body+=img(ph,(j%2)*467,Math.floor(j/2)*(h+6),461,h,pos,cap)});
+  body+=`<div style="position:absolute;left:461px;top:0;width:6px;height:${s.bh}px;background:#463790"></div><div style="position:absolute;left:0;right:0;top:${h}px;height:6px;background:#463790"></div><div style="position:absolute;left:0;right:0;top:${s.bh}px;height:6px;background:#463790"></div><div style="position:absolute;left:44px;right:44px;top:${s.bh+40}px">${s.html}</div>`}
+ else {body=s.html;dark=1}
+ out.insertAdjacentHTML('beforeend',`<div class="slide" id="s${i+1}"><div class="tag">READING THE CITY</div>${s.cover?'':`<div class="num">${String(i+1).padStart(2,'0')} / ${N}</div>`}
+  <div class="frame">${body}<div class="logo ${dark?'dark':''}">mod<i>.</i></div></div>${s.last?'':chev}</div>`)});
+</script></body></html>
