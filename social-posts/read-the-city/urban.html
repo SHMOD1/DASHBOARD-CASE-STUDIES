@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+@font-face{font-family:Fira;font-weight:400;src:url(fira-400.woff2)}
+@font-face{font-family:Fira;font-weight:600;src:url(fira-600.woff2)}
+:root{--pur:#463790;--pink:#E22977;--cream:#F4F0E8;--border:#F1E9DF}
+*{box-sizing:border-box}body{margin:0;background:#777}
+.slide{position:relative;width:1080px;height:1350px;background:var(--border);overflow:hidden;margin-bottom:20px}
+.frame{position:absolute;left:76px;top:80px;width:928px;height:1196px;outline:6px solid var(--pur);overflow:hidden;background:var(--cream)}
+.frame svg.ph{position:absolute;left:0;top:0}
+.tag{position:absolute;left:30px;top:24px;background:var(--pink);color:#fff;font:400 32px/1 Bebas;padding:8px 12px 4px;letter-spacing:1px}
+.logo{position:absolute;right:28px;top:22px;font:400 64px/1 Bebas;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.logo i{color:var(--pink);font-style:normal}
+.blk{position:absolute;left:0}
+.lbl{font:400 28px/1 Bebas;color:var(--pur);letter-spacing:3px;margin-bottom:12px}
+.p{display:inline;background:var(--cream);color:#2a2340;font:400 26px/1.55 Fira;padding:5px 16px 5px 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s{display:inline;background:var(--pink);color:#fff;font:600 26px/1.55 Fira;padding:5px 16px 5px 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chev{position:absolute;right:20px;bottom:18px;width:150px}
+</style></head><body><div id="out"></div>
+<script>
+const S=[
+ {id:'A',ph:'49',w:2000,h:1500,land:1,
+  labels:[['TRAIN',520,215,330,90],['STATION',1180,360,1080,110],['SKYWALK',1260,610,1560,450],['STAIRS',1215,880,1420,760],['FOOTPATH',1470,1130,1720,1010],['ROAD',760,1180,430,1020]],
+  bubbles:[],
+  html:`<div class="blk" style="top:750px;left:44px;right:44px"><div class="lbl" style="font-size:44px">A city read in layers</div>
+   <p style="margin:0;font:400 31px/1.55 Fira;color:#2a2340">At its busiest junctions, Bangkok separates movement by height. Trains run above, cars below, and a network of skywalks connects stations, malls and offices without touching the road.</p>
+   <div style="margin-top:22px"><span class="s" style="padding-left:16px;font-size:30px">Each layer has its own language: platforms, stairs, paving and paint.</span></div></div>`},
+ {id:'B',ph:'48',w:1506,h:2000,
+  marks:[{c:1,cx:930,cy:640,rx:390,ry:90}],
+  bubbles:[{x:470,y:760,w:500,text:"I CUT THROUGH HERE EVERY DAY. IT'S THE COOLEST ROUTE TO THE STATION.",to:[700,930]}],
+  html:`<div class="blk" style="top:820px;right:150px"><span class="p">Where skywalks meet, they widen into plazas, with shade, seating and planting. A connection becomes a place to pause.</span></div>
+   <div class="blk" style="top:990px;right:190px"><span class="s">Infrastructure for movement can also be infrastructure for public life.</span></div>`},
+ {id:'C',ph:'52',w:1506,h:2000,
+  marks:[{c:1,cx:905,cy:1040,rx:300,ry:70}],
+  bubbles:[{x:1110,y:810,w:400,text:'THE STAIRS TAKE LONGER THAN THE SIGNAL.',to:[1020,940]}],
+  html:`<div class="blk" style="top:820px;right:330px"><span class="p">Yet below the skywalk, people still wait to cross at street level. Not everyone can climb stairs, and not every destination is connected above.</span></div>
+   <div class="blk" style="top:1010px;right:360px"><span class="s">A network above works best when the street below still works too.</span></div>`},
+ {id:'D',ph:'51',w:1506,h:2000,
+  labels:[['CROSSING ZONE',720,1520,330,1400],['TACTILE PATH',470,925,260,1040],['STREET NAME',620,585,330,470],['WAITING SPACE',780,1100,1080,1210]],
+  bubbles:[],
+  html:`<div class="blk" style="top:40px;right:200px"><span class="p">Seen from above, a well-designed junction reads like a diagram. Colour marks where people cross, paving guides them to the kerb, and signs name every street.</span></div>
+   <div class="blk" style="top:1030px;right:330px;display:none"></div>`},
+];
+const out=document.getElementById('out');
+function wrap(s,max){const w=s.split(' '),o=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>max){o.push(c.trim());c=x}else c+=' '+x});o.push(c.trim());return o}
+S.forEach(s=>{
+ const fw=928,fh=s.land?696:1196;
+ const k=s.land? s.w/fw : s.h/fh; // image px per frame px
+ let g=`<image href="photos/${s.ph}.jpg" x="0" y="0" width="${s.w}" height="${s.h}"/>`;
+ (s.marks||[]).forEach(m=>{g+=`<ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" fill="none" stroke="#fff" stroke-width="${15*k}" opacity=".85"/><ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" fill="none" stroke="#E22977" stroke-width="${9*k}"/>`});
+ (s.labels||[]).forEach(([t,px,py,lx,ly])=>{const fs=30*k,w=(t.length*0.52+1.4)*fs,h=fs*1.45;
+  g+=`<line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="#fff" stroke-width="${7*k}"/><line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="#E22977" stroke-width="${3.5*k}"/>
+   <circle cx="${px}" cy="${py}" r="${9*k}" fill="#E22977" stroke="#fff" stroke-width="${3*k}"/>
+   <rect x="${lx-w/2}" y="${ly-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fff" stroke="#463790" stroke-width="${3*k}"/>
+   <text x="${lx}" y="${ly+fs*0.36}" text-anchor="middle" font-family="Bebas" font-size="${fs}" fill="#463790" letter-spacing="${2*k}">${t}</text>`});
+ (s.bubbles||[]).forEach(b=>{const fs=36*k,lines=wrap(b.text,Math.round(b.w/(fs*0.48))),lh=fs*1.1,h=lines.length*lh+fs,x0=b.x-b.w/2,y0=b.y-h/2,[tx,ty]=b.to;
+  const bx=Math.max(x0+30*k,Math.min(x0+b.w-30*k,tx)),by=ty>b.y?y0+h:y0;
+  g+=`<path d="M${bx-18*k} ${by} L${tx} ${ty} L${bx+18*k} ${by}Z" fill="#fff" stroke="#2a2340" stroke-width="${3*k}"/><rect x="${x0}" y="${y0}" width="${b.w}" height="${h}" rx="${22*k}" fill="#fff" stroke="#2a2340" stroke-width="${3*k}"/><path d="M${bx-15*k} ${by} L${bx+15*k} ${by}" stroke="#fff" stroke-width="${6*k}"/>`;
+  lines.forEach((l,j)=>{g+=`<text x="${b.x}" y="${y0+fs*0.95+j*lh}" text-anchor="middle" font-family="Bebas" font-size="${fs}" fill="#2a2340">${l}</text>`})});
+ out.insertAdjacentHTML('beforeend',`<div class="slide" id="s${s.id}"><div class="tag">READING THE STREET</div>
+  <div class="frame"><svg class="ph" width="${fw}" height="${fh}" viewBox="0 0 ${s.w} ${s.h}" preserveAspectRatio="xMidYMid slice">${g}</svg>
+  ${s.land?'<div style="position:absolute;left:0;right:0;top:696px;height:6px;background:#463790"></div>':''}${s.html}<div class="logo">mod<i>.</i></div></div>
+  <svg class="chev" viewBox="0 0 120 100"><path d="M10 5h28l40 45-40 45H10l40-45z" fill="#E22977"/><path d="M52 5h28l40 45-40 45H52l40-45z" fill="#E22977"/></svg></div>`);
+});
+</script></body></html>
