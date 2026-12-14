@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+@font-face{font-family:Fira;font-weight:400;src:url(fira-400.woff2)}
+@font-face{font-family:Fira;font-weight:600;src:url(fira-600.woff2)}
+:root{--pur:#463790;--pink:#E22977;--cream:#F4F0E8;--border:#F1E9DF}
+*{box-sizing:border-box}body{margin:0;background:#777}
+.slide{position:relative;width:1080px;height:1350px;background:var(--border);overflow:hidden;margin-bottom:20px}
+.frame{position:absolute;left:76px;top:80px;width:928px;height:1196px;outline:6px solid var(--pur);overflow:hidden}
+.frame img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:30px;top:24px;background:var(--pink);color:#fff;font:400 32px/1 Bebas;padding:8px 12px 4px;letter-spacing:1px}
+.num{position:absolute;right:30px;top:24px;font:400 32px Bebas;color:var(--pur);letter-spacing:5px}
+.logo{position:absolute;right:28px;top:22px;font:400 64px/1 Bebas;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.logo i{color:var(--pink);font-style:normal}
+.blk{position:absolute;left:0}
+.h{display:inline;background:var(--cream);color:var(--pink);font:400 120px/1.06 Bebas;padding:8px 18px 0 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.p{display:inline;background:var(--cream);color:#2a2340;font:400 27px/1.55 Fira;padding:5px 16px 5px 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s{display:inline;background:var(--pink);color:#fff;font:600 27px/1.55 Fira;padding:5px 16px 5px 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chev{position:absolute;right:20px;bottom:18px;width:150px}
+</style></head><body>
+<div id="out"></div>
+<script>
+const S=[
+ {ph:'38',w:1129,h:1500,cover:1,marks:[],bubbles:[],
+  html:`<div class="blk" style="top:640px;right:180px"><span class="h" style="font-size:150px">READING<br>THE STREET</span></div>
+        <div class="blk" style="top:990px;right:200px"><span class="s" style="font-size:32px">How a city communicates with the people who walk it.</span></div>`},
+ {ph:'37',w:1506,h:2000,marks:[{x:760,y:330,w:130,h:300}],
+  bubbles:[{x:1190,y:520,w:480,text:"THE SHRINE IS JUST 200 METRES. I'LL WALK.",to:[1390,760]}],
+  html:`<div class="blk" style="top:640px;right:330px"><span class="p">In some parts of Bangkok, wayfinding is designed around the pedestrian. Distances are given in metres, landmarks are named in two languages, and maps show what lies within walking reach.</span></div>
+        <div class="blk" style="top:930px;right:330px"><span class="s">When information is scaled to the walker, walking becomes the obvious choice.</span></div>`},
+ {ph:'27',w:1129,h:1500,marks:[{poly:'560,650 620,650 420,1510 70,1510 560,650'}],
+  bubbles:[{x:360,y:420,w:420,text:'I KNOW EXACTLY WHERE TO STAND FOR MY BUS.',to:[160,600]}],
+  html:`<div class="blk" style="top:40px;right:230px"><span class="p">Much of the street's information sits underfoot. A continuous tactile strip guides people with low vision to the bus stop, uninterrupted by benches, trees or drains.</span></div>
+        <div class="blk" style="top:960px;left:auto;right:0;width:560px"><span class="s">Legibility is only meaningful if everyone can read it.</span></div>`},
+ {ph:'35',w:1506,h:2000,marks:[{c:1,cx:1280,cy:1600,rx:190,ry:150}],
+  bubbles:[{x:520,y:1240,w:480,text:'I WAIT FOR THE PAINT, BUT I STILL WATCH THE BIKES.',to:[880,1560]},
+           {x:1220,y:1140,w:460,text:"EVERYONE CUTS ACROSS HERE. IT'S QUICKER.",to:[1240,1440]}],
+  html:`<div class="blk" style="top:40px;right:230px"><span class="p">Painted crossings mark space for pedestrians at junctions. But a marking is an agreement, and it only holds when drivers, riders and walkers all recognise it.</span></div>
+        <div class="blk" style="top:300px;right:220px"><span class="s">Design can indicate priority. Behaviour decides whether it is respected.</span></div>`},
+ {ph:'30',w:1506,h:2000,marks:[],bubbles:[],last:1,
+  html:`<div class="blk" style="top:60px;right:120px"><span class="p" style="font-size:31px">A legible street does more than direct movement. It tells people they are expected, considered and accounted for.</span></div>
+        <div class="blk" style="top:290px;right:160px"><span class="p" style="font-size:31px">When signs, surfaces and signals speak clearly, more people choose to walk, and more people can.</span></div>
+        <div class="blk" style="top:480px;right:120px"><span class="s" style="font-size:34px">Reading a city reveals who it was designed to speak to.</span></div>`},
+];
+const N=S.length,out=document.getElementById('out');
+function wrap(s,max){const w=s.split(' '),o=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>max){o.push(c.trim());c=x}else c+=' '+x});o.push(c.trim());return o}
+S.forEach((s,i)=>{
+ const k=s.w/928*0.92; // image px per frame px (approx, slice)
+ let g='';
+ s.marks.forEach(m=>{
+  const st=`fill="none" stroke="#E22977" stroke-width="${9*k}" stroke-linecap="round" stroke-linejoin="round"`;
+  const halo=`fill="none" stroke="#fff" stroke-width="${15*k}" stroke-linecap="round" stroke-linejoin="round" opacity=".85"`;
+  if(m.poly){g+=`<polyline points="${m.poly}" ${halo}/><polyline points="${m.poly}" ${st} />`}
+  else if(m.c){g+=`<ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" ${halo}/><ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" ${st}/>`}
+  else {g+=`<rect x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="${24*k}" ${halo}/><rect x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="${24*k}" ${st}/>`}
+ });
+ s.bubbles.forEach(b=>{
+  const fs=36*k,lines=wrap(b.text,Math.round(b.w/(fs*0.48))),lh=fs*1.1,h=lines.length*lh+fs*1.0,bw=b.w;
+  const x0=b.x-bw/2,y0=b.y-h/2,[tx,ty]=b.to;
+  const bx=Math.max(x0+30*k,Math.min(x0+bw-30*k,tx));const by=ty>b.y?y0+h:y0;
+  g+=`<path d="M${bx-18*k} ${by} L${tx} ${ty} L${bx+18*k} ${by}Z" fill="#fff" stroke="#2a2340" stroke-width="${3*k}" stroke-linejoin="round"/>
+      <rect x="${x0}" y="${y0}" width="${bw}" height="${h}" rx="${22*k}" fill="#fff" stroke="#2a2340" stroke-width="${3*k}"/>
+      <path d="M${bx-15*k} ${by} L${bx+15*k} ${by}" stroke="#fff" stroke-width="${6*k}"/>`;
+  lines.forEach((l,j)=>{g+=`<text x="${b.x}" y="${y0+fs*0.95+j*lh}" text-anchor="middle" font-family="Bebas" font-size="${fs}" fill="#2a2340" letter-spacing="${k}">${l}</text>`});
+ });
+ out.insertAdjacentHTML('beforeend',`<div class="slide" id="s${i+1}">
+  <div class="tag">READING THE STREET</div>${s.cover?'':`<div class="num">0${i+1} / 0${N}</div>`}
+  <div class="frame"><img class="ph" src="photos/${s.ph}.jpg"><svg viewBox="0 0 ${s.w} ${s.h}" preserveAspectRatio="xMidYMid slice">${g}</svg>${s.html}<div class="logo">mod<i>.</i></div></div>
+  ${s.last?'':`<svg class="chev" viewBox="0 0 120 100"><path d="M10 5h28l40 45-40 45H10l40-45z" fill="#E22977"/><path d="M52 5h28l40 45-40 45H52l40-45z" fill="#E22977"/></svg>`}
+ </div>`);
+});
+</script></body></html>
