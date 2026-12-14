@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+@font-face{font-family:Fira;font-weight:400;src:url(fira-400.woff2)}
+@font-face{font-family:Fira;font-weight:600;src:url(fira-600.woff2)}
+:root{--pur:#463790;--pink:#E22977;--cream:#F4F0E8;--border:#F1E9DF}
+*{box-sizing:border-box}body{margin:0}
+.slide{position:relative;width:1080px;height:1350px;background:var(--border);overflow:hidden}
+.frame{position:absolute;left:76px;top:80px;width:928px;height:1196px;outline:6px solid var(--pur);overflow:hidden;background:var(--cream)}
+.tag{position:absolute;left:30px;top:24px;background:var(--pink);color:#fff;font:400 32px/1 Bebas;padding:8px 12px 4px;letter-spacing:1px}
+.num{position:absolute;right:30px;top:24px;font:400 32px Bebas;color:var(--pur);letter-spacing:5px}
+.p{font:400 25px/1.5 Fira;color:#2a2340;margin:0}
+.s{display:inline;background:var(--pink);color:#fff;font:600 25px/1.55 Fira;padding:5px 14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lbl{font:400 26px/1 Bebas;color:var(--pur);letter-spacing:3px}
+.thumb{position:absolute;top:820px;width:290px;height:318px;overflow:hidden;border:4px solid var(--pur)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.chev{position:absolute;right:20px;bottom:18px;width:150px}
+</style></head><body>
+<div class="slide" id="s1">
+ <div class="tag">READING THE STREET</div><div class="num">06 / 11</div>
+ <div class="frame">
+  <svg style="position:absolute;left:0;top:0" width="928" height="470" viewBox="330 300 1670 846" preserveAspectRatio="xMidYMid slice">
+   <image href="photos/43.jpg" x="0" y="0" width="2000" height="1125"/>
+   <!-- QR card -->
+   <rect x="352" y="395" width="175" height="240" rx="18" fill="none" stroke="#fff" stroke-width="16" opacity=".85"/>
+   <rect x="352" y="395" width="175" height="240" rx="18" fill="none" stroke="#E22977" stroke-width="9"/>
+   <!-- clock tower landmark -->
+   <ellipse cx="985" cy="835" rx="120" ry="60" fill="none" stroke="#fff" stroke-width="16" opacity=".85"/>
+   <ellipse cx="985" cy="835" rx="120" ry="60" fill="none" stroke="#E22977" stroke-width="9"/>
+   <!-- bubble from walker -->
+   <path d="M1770 575 L1900 640 L1805 590Z" fill="#fff" stroke="#2a2340" stroke-width="4"/>
+   <rect x="1440" y="370" width="420" height="210" rx="26" fill="#fff" stroke="#2a2340" stroke-width="4"/>
+   <path d="M1772 579 L1808 579" stroke="#fff" stroke-width="8"/>
+   <g font-family="Bebas" font-size="50" fill="#2a2340" text-anchor="middle"><text x="1650" y="440">THIRD VISIT,</text><text x="1650" y="495">AND I'M STILL</text><text x="1650" y="550">FINDING MY WAY.</text></g>
+  </svg>
+  <div style="position:absolute;left:0;right:0;top:470px;height:6px;background:var(--pur)"></div>
+  <div style="position:absolute;left:40px;right:40px;top:505px">
+   <div class="lbl" style="margin-bottom:12px">Some places are harder to read</div>
+   <p class="p">A market of nearly 30 sections relies on numbers, a clock tower as a landmark, and a QR code pinned over a fading map. In the park nearby, signs do more than point the way. They explain how the landscape works: where water is stored, why the forest was planted, what lives in it.</p>
+   <div style="margin-top:20px"><span class="s">Good wayfinding tells people where they are, how to move, and why the place matters.</span></div>
+  </div>
+  <div class="thumb" style="left:24px"><img src="photos/46.jpg" style="object-position:30% 40%"></div>
+  <div class="thumb" style="left:319px"><img src="photos/44.jpg" style="object-position:40% 70%"></div>
+  <div class="thumb" style="left:614px"><img src="photos/47.jpg" style="object-position:50% 75%"></div>
+  <div style="position:absolute;top:1150px;left:24px;right:24px;display:flex;font:400 22px Bebas;color:var(--pur);letter-spacing:2px">
+   <span style="width:295px">WHERE YOU ARE</span><span style="width:295px">HOW IT WORKS</span><span>WHAT LIVES HERE</span></div>
+ </div>
+ <svg class="chev" viewBox="0 0 120 100"><path d="M10 5h28l40 45-40 45H10l40-45z" fill="#E22977"/><path d="M52 5h28l40 45-40 45H52l40-45z" fill="#E22977"/></svg>
+</div>
+</body></html>
