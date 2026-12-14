@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:InterB;font-weight:700;src:url(inter-700.woff2)}
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+body{margin:0;background:#777}svg{display:block;margin-bottom:20px}
+</style></head><body>
+<script>
+const P='#463790',K='#E22977',C='#F4F0E8',L='#E8808F',I='#2B2163',LP='#F7C6D6';
+const NS='http://www.w3.org/2000/svg';
+let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+function star(x,y,s,f){return `<path d="M${x} ${y-s} l${s*.3} ${s*.7} ${s*.7} ${s*.3} -${s*.7} ${s*.3} -${s*.3} ${s*.7} -${s*.3} -${s*.7} -${s*.7} -${s*.3} ${s*.7} -${s*.3}z" fill="${f}"/>`}
+function bauble(x,len,r,f,s){return `<line x1="${x}" y1="0" x2="${x}" y2="${len}" stroke="${s}" stroke-width="3"/><circle cx="${x}" cy="${len+r}" r="${r}" fill="${f}"/>`+[0,45,90,135].map(a=>`<line x1="${x}" y1="${len+r-r*.55}" x2="${x}" y2="${len+r+r*.55}" stroke="${s}" stroke-width="4" stroke-linecap="round" transform="rotate(${a} ${x} ${len+r})"/>`).join('')}
+function city(bld,win,via,train,stripe,y0=1040){seed=7;let s='';const B=[[0,50,90],[95,0,70],[170,70,110],[290,-40,80],[380,40,120],[510,-10,70],[590,60,130],[730,10,90],[830,80,250]];
+ B.forEach(([x,dy,w])=>{const y=y0+dy;s+=`<rect x="${x}" y="${y}" width="${w}" height="${1350-y}" fill="${bld}"/>`;
+  for(let yy=y+20;yy<y0+110;yy+=34)for(let xx=x+12;xx<x+w-14;xx+=26)if(rnd()>.55)s+=`<rect x="${xx}" y="${yy}" width="12" height="16" fill="${win}"/>`});
+ s+=`<rect x="0" y="${y0+130}" width="1080" height="22" fill="${via}"/>`+[120,460,800].map(x=>`<rect x="${x}" y="${y0+152}" width="26" height="200" fill="${via}"/>`).join('');
+ s+=`<g transform="translate(240,${y0+70})"><rect width="430" height="58" rx="18" fill="${train}"/><rect x="2" y="44" width="426" height="8" fill="${stripe}"/>`+[30,90,150,230,290,350].map(x=>`<rect x="${x}" y="12" width="44" height="24" rx="4" fill="${C}"/>`).join('')+`</g>`;return s}
+function tree(x,y,a,b,st){return `<g transform="translate(${x},${y})"><polygon points="0,-150 60,-40 -60,-40" fill="${a}"/><polygon points="0,-100 75,20 -75,20" fill="${b}"/><polygon points="0,-40 90,90 -90,90" fill="${a}"/>${star(0,-175,22,st)}</g>`}
+const O=[];
+// A: XMAS stacked on purple
+O.push(`<rect width="1080" height="1350" fill="${P}"/>
+ <polygon points="0,1350 0,1010 760,250 1080,250 1080,520 250,1350" fill="${K}"/>
+ <polygon points="420,590 760,250 1080,250 760,590" fill="${L}"/><polygon points="760,590 1080,250 1080,590" fill="${LP}"/>
+ ${bauble(120,170,48,LP,K)}${bauble(250,90,38,C,K)}${star(890,140,22,C)}${star(950,140,22,C)}${star(1010,140,22,C)}
+ <rect x="150" y="330" width="78" height="330" rx="6" fill="${C}"/>
+ <g font-family="Bebas" font-size="44" fill="${P}" text-anchor="middle">${'MERRY'.split('').map((c,i)=>`<text x="189" y="${385+i*60}">${c}</text>`).join('')}</g>
+ <g font-family="InterB" font-size="300" fill="${C}" letter-spacing="-6"><text x="290" y="560">XM</text><text x="290" y="850">AS</text></g>
+ <text x="290" y="945" font-family="InterB" font-size="30" fill="${C}">SEASON'S GREETINGS FROM</text><text x="290" y="990" font-family="InterB" font-size="30" fill="${LP}">MOD FOUNDATION</text>
+ ${city(I,LP,C,K,P)}${tree(930,1000,L,K,C)}`);
+// B: NOEL star on cream
+(()=>{const cx=540,cy=560,R=360;let tri='';const cols=[P,K,L,P,K,L,P,K];for(let i=0;i<8;i++){const a=i*Math.PI/4,a2=a+Math.PI/4;
+ tri+=`<polygon points="${cx},${cy} ${cx+R*Math.cos(a)},${cy+R*Math.sin(a)} ${cx+R*.45*Math.cos(a+Math.PI/8)},${cy+R*.45*Math.sin(a+Math.PI/8)}" fill="${cols[i]}"/><polygon points="${cx},${cy} ${cx+R*.45*Math.cos(a+Math.PI/8)},${cy+R*.45*Math.sin(a+Math.PI/8)} ${cx+R*Math.cos(a2)},${cy+R*Math.sin(a2)}" fill="${cols[(i+3)%8]}" opacity=".85"/>`}
+ O.push(`<rect width="1080" height="1350" fill="${C}"/>${tri}<rect x="${cx-190}" y="${cy-190}" width="380" height="380" fill="${P}"/>
+ <g font-family="InterB" font-size="170" fill="${C}" text-anchor="middle" letter-spacing="-4"><text x="${cx}" y="${cy-20}">NO</text><text x="${cx}" y="${cy+150}">EL</text></g>
+ ${bauble(110,140,44,K,C)}${bauble(970,100,40,P,LP)}
+ <text x="540" y="1000" text-anchor="middle" font-family="InterB" font-size="34" fill="${P}">SEASON'S GREETINGS FROM MOD FOUNDATION</text>
+ ${city(P,LP,I,K,LP,1060)}`)})();
+// C: HO HO HO on pink
+O.push(`<rect width="1080" height="1350" fill="${K}"/>
+ <polygon points="380,1350 1080,350 1080,1350" fill="${L}"/><polygon points="0,700 520,180 820,180 300,700" fill="${P}"/><polygon points="820,180 1080,180 1080,420 900,420" fill="${LP}"/>
+ ${bauble(160,110,50,C,K)}${star(880,110,24,C)}${star(940,110,24,C)}${star(1000,110,24,C)}
+ <g font-family="InterB" font-size="250" fill="${C}" letter-spacing="-4"><text x="330" y="470">HO</text><text x="330" y="700">HO</text><text x="330" y="930">HO</text></g>
+ <text x="330" y="1000" font-family="InterB" font-size="27" fill="${C}">MERRY CHRISTMAS FROM <tspan fill="${P}">MOD FOUNDATION</tspan></text>
+ ${city(I,LP,C,P,K,1060)}${tree(1000,1020,P,I,C)}`);
+// D: JOY FUL on cream with purple panel
+O.push(`<rect width="1080" height="1350" fill="${C}"/><rect x="0" y="0" width="1080" height="1060" fill="${P}"/>
+ <polygon points="0,1060 0,820 520,300 760,300 240,1060" fill="${K}"/><polygon points="760,300 1080,300 1080,620 1080,620" fill="${L}"/><polygon points="760,300 1080,300 1080,620" fill="${L}"/>
+ ${bauble(130,90,46,LP,K)}${bauble(940,150,40,C,K)}
+ <g font-family="InterB" font-size="270" fill="${C}" letter-spacing="-4"><text x="300" y="520">JO</text><text x="300" y="780">Y</text><text x="530" y="780">F</text><text x="300" y="1030">UL</text></g>
+ <rect x="150" y="330" width="78" height="330" rx="6" fill="${LP}"/><g font-family="Bebas" font-size="40" fill="${P}" text-anchor="middle">${'MOD.'.split('').map((c,i)=>`<text x="189" y="${400+i*70}">${c}</text>`).join('')}</g>
+ ${city(I,LP,C,K,P,1060).replace(/fill="#2B2163"/g,'fill="#2B2163"')}
+ <text x="300" y="1050" font-family="InterB" font-size="1" fill="${C}"> </text>`);
+document.body.innerHTML=O.map((o,i)=>`<svg id="o${i}" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="${NS}">${o}</svg>`).join('');
+</script></body></html>
