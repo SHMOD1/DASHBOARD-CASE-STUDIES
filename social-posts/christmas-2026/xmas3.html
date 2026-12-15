@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+@font-face{font-family:InterB;font-weight:700;src:url(inter-700.woff2)}
+body{margin:0}
+#p{position:relative;width:1080px;height:1350px;background:#F4F0E8;overflow:hidden}
+h1{position:absolute;left:80px;right:80px;top:70px;margin:0;font:400 150px/0.95 Bebas;color:#463790;letter-spacing:2px;white-space:nowrap}
+.sub{position:absolute;left:80px;right:80px;top:250px;font:700 32px/1.35 InterB;color:#E22977;letter-spacing:-.4px}
+.team{position:absolute;left:80px;top:345px;font:400 34px/1 Bebas;color:#463790;letter-spacing:3px}
+.names{position:absolute;left:80px;right:80px;top:385px;font:700 19px/1.6 InterB;color:#463790;opacity:.85}
+.names i{color:#E22977;font-style:normal}
+img{position:absolute;left:0;top:479px;width:1080px;height:871px}
+</style></head><body>
+<div id="p">
+ <h1>MERRY CHRISTMAS</h1>
+ <div class="sub">Here's to the people, places and everyday moments that bring our city to life.</div>
+ <div class="team">WITH LOVE, TEAM MOD · 2026</div>
+ <div class="names" id="n"></div>
+ <img src="ill2.png">
+</div>
+<script>
+document.getElementById('n').innerHTML='Aliza Amritha Anokha Bhagyashri Deepa Deepali Dennis Ekta Hitesh Kabul Naresh Namoshi Nidhi Pratiksha Rajat Roshini John Shravya'.split(' ').join(' <i>·</i> ');
+</script></body></html>
