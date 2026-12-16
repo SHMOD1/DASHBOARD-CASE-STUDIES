@@ -37,8 +37,9 @@ function overlay(s,k){let g='';
 
 const S=[
  {cover:1,ph:'51',w:1506,h:2000},
+ {intro:1},
  {t:'The City in Layers',ph:'49',w:2000,h:1500,pos:'bottom',
-  labels:[['TRAIN',540,215,600,90],['STATION',1180,360,1080,110],['SKYWALK',1260,610,1450,470],['STAIRS',1215,880,1020,800],['FOOTPATH',1470,1130,1460,1000],['ROAD',760,1180,560,1000]],
+  labels:[['TRAIN',540,215,600,90],['STATION',1180,360,1080,110],['SKYWALK',1260,610,1450,470],['STAIRS',1215,880,1020,800],['FOOTPATH',1470,1130,1460,1000]],
   l:'A city is rarely experienced at just one level.',
   p:"At Bangkok's busiest junctions, trains run overhead, traffic moves below, and skywalks weave through the spaces in between. Each layer has its own routes, rules and ways of guiding movement.",
   k:'The city is not just built upwards; it is organised across levels.',
@@ -120,7 +121,11 @@ const chev=`<svg class="chev" viewBox="0 0 120 100"><path d="M10 5h28l40 45-40 4
 const cell=(ph,x,w,pos,cap)=>`<div style="position:absolute;left:${x}px;top:0;width:${w}px;height:1350px;overflow:hidden"><img src="photos/${ph}.jpg" style="width:100%;height:100%;object-fit:cover;object-position:${pos}"><span class="cap" style="left:${x?24:50}px;top:40px">${cap}</span></div>`;
 const textblock=s=>`<span class="t">${s.t.toUpperCase()}</span><div class="gap"></div><span class="l">${s.l}</span><div class="gap"></div><span class="p">${s.p}</span>${s.k?`<div class="gap"></div><span class="p k">${s.k}</span>`:''}<div class="gap"></div>${Qh(s.q)}`;
 S.forEach((s,i)=>{let body='';
- if(s.cover){body=`<svg class="ph" width="1080" height="1350" viewBox="0 0 ${s.w} ${s.h}" preserveAspectRatio="xMidYMid slice"><image href="photos/${s.ph}.jpg" width="${s.w}" height="${s.h}"/></svg>
+ if(s.intro){body=`<div style="position:absolute;inset:0;background:var(--cream)"></div>
+   <div style="position:absolute;left:0;top:150px"><span class="t" style="font-size:150px;background:var(--pink);color:var(--cream)">CITIES ARE FULL<br>OF INSTRUCTIONS.</span></div>
+   <div style="position:absolute;left:50px;right:170px;top:560px;font:700 36px/1.5 InterB;color:var(--ink);letter-spacing:-.3px">They tell us where to go, where to stop, what to notice and how to share space. Some are written into maps and signs. Others are learnt through familiarity and everyday experience.</div>
+   <div style="position:absolute;left:0;top:930px"><span class="l" style="font-size:40px;background:var(--pur)">Reading the city is learning to notice them.</span></div>`}
+ else if(s.cover){body=`<svg class="ph" width="1080" height="1350" viewBox="0 0 ${s.w} ${s.h}" preserveAspectRatio="xMidYMid slice"><image href="photos/${s.ph}.jpg" width="${s.w}" height="${s.h}"/></svg>
    <div class="tb" style="top:50px;right:60px"><span class="t" style="font-size:150px">READING THE CITY</span><div class="gap"></div><span class="p" style="font:700 32px/1.5 InterB;color:var(--pink)">How cities communicate, and<br>how we learn to navigate them.</span></div>`}
  else if(s.text){body=`<div style="position:absolute;inset:0;background:var(--cream)"></div><div style="position:absolute;left:0;top:110px"><span class="t" style="background:var(--pink);color:var(--cream);font-size:140px">BACK IN<br>BENGALURU</span></div>
    <div class="pill" style="left:70px;top:470px;transform:rotate(-3deg)"><i>&lsaquo;</i> LEFT AFTER THE DARSHINI</div>
